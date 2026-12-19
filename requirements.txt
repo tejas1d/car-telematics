@@ -1,0 +1,8 @@
+# Exact versions so anyone who clones the repo gets the setup that was tested.
+# Packages are added one stage at a time; the comment says which stage needs them.
+
+# Stage 0: car physics
+numpy==2.5.5
+matplotlib==3.11.2
+pytest==9.2.0
+ruff==0.17.8

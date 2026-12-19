@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets and local settings (copy .env.example to .env)
+.env
+
+# Data: simulator recordings and generated datasets get big and can be recreated
+data/*
+!data/README.md
+models/
+*.parquet
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Study material kept outside the platform
+study/
