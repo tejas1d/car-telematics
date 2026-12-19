@@ -46,7 +46,7 @@ Trip features ----> Risk score ----> Pricing engine (FastAPI)
 | 0. Car physics basics | Tiny car simulator: torque curve, gear ratios, drag, F = ma | My own plot shows why 1st gear pulls hardest and 5th is fastest | Built: plots + 17 tests. Finding: 4th, not 5th, is fastest for this engine |
 | 1. Talk to the simulator | BeamNGpy collector + synthetic stand-in, Parquet trips | 50+ labelled trips saved | Synthetic: 60-trip sample + 12,000-trip pool + 100-driver fleet. BeamNG collector written and tested with a fake simulator; real run is on the laptop (RUN_ON_LAPTOP.md) |
 | 2. Streaming pipeline | Redpanda, stream processor, TimescaleDB in Docker Compose | Live driving reaches the DB within a second, a restart loses nothing | Built and checked: p95 delay 0.21 s, 0 readings lost after a hard kill |
-| 3. Trip features | Harsh events per 100 km, cornering g, over-revving, speeding, idling, smoothness | One chart separates aggressive and calm drivers | Not started |
+| 3. Trip features | Harsh events per 100 km, cornering g, over-revving, speeding, idling, smoothness | One chart separates aggressive and calm drivers | Built: jerkiness separates calm from aggressive with AUC 0.98 (synthetic); SQL version matches Python |
 | 4. Driver risk score | Hand-made score, logistic regression, LightGBM, SHAP | Model beats the hand-made score on unseen drivers, every score has reasons | Not started |
 | 5. Pricing engine | Expected loss, premium with floor and cap, 100-driver comparison, fairness, API | One-page memo with real numbers | Not started |
 | 6. Dashboard | One Streamlit app with three views | Works on project data | Not started |
