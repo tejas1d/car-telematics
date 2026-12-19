@@ -1,0 +1,31 @@
+{
+  "restart": {
+    "sent": 123355,
+    "stored_before_kill": 39000,
+    "stored_after_restart": 123355,
+    "trips_found": 40,
+    "trips_sent": 40,
+    "lost": 0,
+    "second_run": "[processor] final {'stored': 83355, 'duplicates': 1000, 'rejected': 0, 'batches': 85}"
+  },
+  "latency": {
+    "sent": 12010,
+    "stored": 12010,
+    "p50_s": 0.116,
+    "p95_s": 0.21,
+    "p99_s": 0.218,
+    "max_s": 0.23,
+    "readings_per_s": 200,
+    "vehicles": 10
+  },
+  "bad_messages": {
+    "bad_sent": 4,
+    "in_dead_letter_topic": 4,
+    "reasons": [
+      "not valid JSON",
+      "missing ts_ms",
+      "speed_mps out of range",
+      "bad rpm"
+    ]
+  }
+}

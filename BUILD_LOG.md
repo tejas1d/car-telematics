@@ -54,3 +54,25 @@ Every problem I hit, what I tried and what worked. Newest stage at the bottom.
 - **Unknown I'll check on the laptop:** which GForces axis is forward and what unit it uses. To
   avoid guessing, accelerations are worked out from velocity and heading; `--check` prints the
   comparison.
+
+## Stage 2: streaming pipeline
+
+- **Image registry blocked.** The first `docker pull` used `docker.redpanda.com`, which the build
+  machine's network didn't allow. The same official image is on Docker Hub as
+  `redpandadata/redpanda`, so the compose file uses that.
+- **Bug found by the restart check: the restarted processor stored nothing.** I killed the
+  processor with SIGKILL (no goodbye to Redpanda), started a new one, and it sat idle and exited.
+  Cause: Redpanda still thought the dead consumer owned the partitions and waits for its
+  *session timeout* (45 s by default) before handing them on. The new processor gave up after
+  6 s of silence. Fix: `session.timeout.ms=6000` with a heartbeat every 1.5 s, and the new
+  processor waits 15 s. After the fix: 0 lost, 1,000 duplicates skipped.
+- **Bug found by the delay check: 2,402 of 12,010 live readings missing.** Not a pipeline bug:
+  the test picked 10 random trips, and some belonged to the same car. Played at the same time and
+  stamped with the same "now", two trips of one car produced identical (vehicle, timestamp) keys,
+  and the database correctly kept only one. Fix: live mode plays one trip per vehicle.
+- **Docker build couldn't reach PyPI from inside the build container** on the cloud machine
+  (its network proxy uses its own certificate). That's specific to that machine; I built a
+  test copy with the certificate added (not committed) to check the image works, and the
+  committed Dockerfile is the normal one for the laptop.
+- `requirements-stream.txt` repeats a few pins from `requirements.txt` to keep the image small;
+  a test fails if the two ever disagree.

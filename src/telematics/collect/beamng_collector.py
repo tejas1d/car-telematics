@@ -161,8 +161,29 @@ def derive_accelerations(df: pd.DataFrame, smooth: int = 5) -> pd.DataFrame:
 # ----------------------------------------------------------------------------- recording
 
 
-def record_trip(bng, vehicle, duration_s: float, crash_damage: float, after_crash_s: float = 5.0):
-    """Step the simulator and poll sensors until the time is up or the car crashes."""
+def quick_accelerations(prev: dict | None, row: dict) -> tuple[float, float]:
+    """Forward and sideways g from just the last two readings (for live streaming).
+
+    Noisier than derive_accelerations, which smooths over the whole trip afterwards, but it can
+    be sent the moment the reading arrives.
+    """
+    if prev is None:
+        return 0.0, 0.0
+    dt = row["t_s"] - prev["t_s"]
+    h0 = math.atan2(prev["dir_y"], prev["dir_x"])
+    h1 = math.atan2(row["dir_y"], row["dir_x"])
+    turn = (h1 - h0 + math.pi) % (2 * math.pi) - math.pi
+    fwd0 = prev["vel_x"] * math.cos(h0) + prev["vel_y"] * math.sin(h0)
+    fwd1 = row["vel_x"] * math.cos(h1) + row["vel_y"] * math.sin(h1)
+    return (fwd1 - fwd0) / dt / G, row["speed_mps"] * turn / dt / G
+
+
+def record_trip(bng, vehicle, duration_s: float, crash_damage: float, after_crash_s: float = 5.0,
+                on_row=None):
+    """Step the simulator and poll sensors until the time is up or the car crashes.
+
+    `on_row`, if given, is called with every reading straight away (used to stream it live).
+    """
     rows, raw_g = [], []
     start_damage, crash_t = None, None
     n_samples = int(duration_s * SAMPLE_HZ)
@@ -177,6 +198,8 @@ def record_trip(bng, vehicle, duration_s: float, crash_damage: float, after_cras
         if start_damage is None:
             start_damage = row["damage"]
         row["damage"] -= start_damage
+        if on_row is not None:
+            on_row(row, *quick_accelerations(rows[-1] if rows else None, row))
         rows.append(row)
         if crash_t is None and row["damage"] > crash_damage:
             crash_t = t_s
@@ -231,9 +254,33 @@ def to_schema(df: pd.DataFrame, persona: Persona, trip_id: str, start: datetime)
     return out
 
 
+def live_publisher(topic: str):
+    """Returns a function that sends one reading to Redpanda (Stage 2), plus the producer."""
+    from ..stream.messages import encode
+    from ..stream.producer import make_producer
+
+    producer = make_producer()
+    current = {}
+
+    def publish(row: dict, accel_long_g: float, accel_lat_g: float) -> None:
+        persona, start = current["persona"], current["start"]
+        msg = {"vehicle_id": f"V{persona.driver_id}", "driver_id": persona.driver_id,
+               "source_trip_id": current["trip_id"],
+               "ts_ms": int((start.timestamp() + row["t_s"]) * 1000),
+               "accel_long_g": accel_long_g, "accel_lat_g": accel_lat_g, "speed_limit_kph": None,
+               **{k: row[k] for k in ("t_s", "speed_mps", "rpm", "gear", "throttle", "brake",
+                                      "steering_deg", "pos_x", "pos_y", "damage")}}
+        msg = {k: (None if isinstance(v, float) and math.isnan(v) else v) for k, v in msg.items()}
+        producer.produce(topic, key=msg["vehicle_id"], value=encode(msg))
+        producer.poll(0)
+
+    return publish, current, producer
+
+
 def collect(n_drivers: int, trips_per_driver: int, duration_s: float, out_dir: Path,
-            crash_damage: float, map_name: str, seed: int) -> pd.DataFrame:
+            crash_damage: float, map_name: str, seed: int, live_topic: str | None = None) -> pd.DataFrame:
     bng, scenario, vehicle = start_simulator(map_name)
+    publish, current, producer = live_publisher(live_topic) if live_topic else (None, {}, None)
     personas = make_personas(n_drivers, seed)
     trips: list[dict] = []
     trips_path = out_dir / "trips.parquet"
@@ -245,8 +292,9 @@ def collect(n_drivers: int, trips_per_driver: int, duration_s: float, out_dir: P
                 bng.control.pause()
                 set_driver(vehicle, persona)
                 start = datetime.now(UTC)
+                current.update(persona=persona, start=start, trip_id=trip_id)
                 t0 = time.time()
-                df, crash_t = record_trip(bng, vehicle, duration_s, crash_damage)
+                df, crash_t = record_trip(bng, vehicle, duration_s, crash_damage, on_row=publish)
                 tel = to_schema(df, persona, trip_id, start)
                 write_telemetry(tel, out_dir / "telemetry" / f"{trip_id}.parquet")
                 dist_km = float(tel["speed_mps"].sum() / SAMPLE_HZ / 1000)
@@ -265,6 +313,8 @@ def collect(n_drivers: int, trips_per_driver: int, duration_s: float, out_dir: P
                       f"{f'CRASH at {crash_t:.1f}s' if crash_t is not None else 'no crash':<16}"
                       f" ({time.time() - t0:.0f}s real time)")
     finally:
+        if producer is not None:
+            producer.flush(10)
         bng.close()
     return pd.DataFrame(trips)
 
@@ -297,12 +347,16 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--out", default="data/raw/beamng")
     parser.add_argument("--check", action="store_true", help="one 60 s test drive, prints sensor summary")
+    parser.add_argument("--live", action="store_true",
+                        help="also stream every reading to Redpanda (Stage 2, needs docker compose up -d)")
     args = parser.parse_args(argv)
     if args.check:
         check(60.0, args.map)
         return
+    load_dotenv()
+    live_topic = setting("TELEMETRY_TOPIC", "telemetry.raw") if args.live else None
     trips = collect(args.drivers, args.trips, args.duration, Path(args.out), args.crash_damage,
-                    args.map, args.seed)
+                    args.map, args.seed, live_topic)
     print(trips.groupby("style")[["distance_km", "crashed"]].agg(["count", "mean"]))
 
 
