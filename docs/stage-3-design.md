@@ -53,17 +53,17 @@ exactly and distances agreed to 0.00001 km.
 
 ## Result (synthetic drivers, `python -m telematics.features.chart`)
 
-`reports/figures/stage3_style_separation_synthetic.png`, 1,000 drivers, first 6 trips each.
+`reports/figures/stage3_style_separation_synthetic.png`, 2,000 drivers, first 6 trips each.
 AUC = chance that a random aggressive driver scores higher than a random calm one.
 
 | Feature | Calm vs aggressive AUC |
 |---|---|
 | Jerkiness | 0.98 |
-| Speeding share | 0.94 |
-| Cornering g | 0.92 |
+| Cornering g | 0.94 |
+| Speeding share | 0.93 |
 | Harsh accelerations / 100 km | 0.89 |
-| Harsh braking / 100 km | 0.86 |
-| Idling share (control) | 0.56 |
+| Harsh braking / 100 km | 0.85 |
+| Idling share (control) | 0.52 |
 
 Jerkiness separates the styles almost perfectly, and idling, which the generator doesn't link to
 style, barely separates them at all, as it should. These are synthetic drivers whose behaviour I

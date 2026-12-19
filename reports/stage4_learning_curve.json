@@ -1,0 +1,115 @@
+{
+  "test_drivers": 2000,
+  "ceiling_auc": 0.7940256511301614,
+  "auc_gain_vs_hand_largest": {
+    "logistic": {
+      "mean": 0.03706144369455808,
+      "ci95": [
+        0.023186608823197438,
+        0.05098480216894699
+      ],
+      "share_of_resamples_model_better": 1.0
+    },
+    "lightgbm": {
+      "mean": 0.03138760250178503,
+      "ci95": [
+        0.018380937009968092,
+        0.044494718873854325
+      ],
+      "share_of_resamples_model_better": 1.0
+    }
+  },
+  "curve": [
+    {
+      "train_drivers": 500,
+      "model": "hand",
+      "mean": 0.6759,
+      "std": 0.0003
+    },
+    {
+      "train_drivers": 500,
+      "model": "lightgbm",
+      "mean": 0.6626,
+      "std": 0.008
+    },
+    {
+      "train_drivers": 500,
+      "model": "logistic",
+      "mean": 0.7016,
+      "std": 0.0074
+    },
+    {
+      "train_drivers": 1000,
+      "model": "hand",
+      "mean": 0.676,
+      "std": 0.0001
+    },
+    {
+      "train_drivers": 1000,
+      "model": "lightgbm",
+      "mean": 0.6776,
+      "std": 0.0071
+    },
+    {
+      "train_drivers": 1000,
+      "model": "logistic",
+      "mean": 0.7048,
+      "std": 0.0037
+    },
+    {
+      "train_drivers": 2000,
+      "model": "hand",
+      "mean": 0.6759,
+      "std": 0.0001
+    },
+    {
+      "train_drivers": 2000,
+      "model": "lightgbm",
+      "mean": 0.7016,
+      "std": 0.002
+    },
+    {
+      "train_drivers": 2000,
+      "model": "logistic",
+      "mean": 0.7095,
+      "std": 0.0031
+    },
+    {
+      "train_drivers": 4000,
+      "model": "hand",
+      "mean": 0.6758,
+      "std": 0.0
+    },
+    {
+      "train_drivers": 4000,
+      "model": "lightgbm",
+      "mean": 0.7098,
+      "std": 0.001
+    },
+    {
+      "train_drivers": 4000,
+      "model": "logistic",
+      "mean": 0.7129,
+      "std": 0.0018
+    },
+    {
+      "train_drivers": 6000,
+      "model": "hand",
+      "mean": 0.6758,
+      "std": 0.0
+    },
+    {
+      "train_drivers": 6000,
+      "model": "lightgbm",
+      "mean": 0.7078,
+      "std": 0.0003
+    },
+    {
+      "train_drivers": 6000,
+      "model": "logistic",
+      "mean": 0.7132,
+      "std": 0.0
+    }
+  ],
+  "data": "synthetic drivers"
+}

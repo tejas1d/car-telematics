@@ -1,0 +1,135 @@
+{
+  "n_drivers": 2000,
+  "n_train": 1400,
+  "n_test": 600,
+  "crash_rate": 0.1555,
+  "test_positives": 93,
+  "cv_train": {
+    "hand": {
+      "roc_auc": 0.7558658936028191,
+      "pr_auc": 0.38880335750900846,
+      "brier": 0.11527337501539119,
+      "log_loss": 0.3781792970322539
+    },
+    "logistic": {
+      "roc_auc": 0.7682710070010401,
+      "pr_auc": 0.3851566084543645,
+      "brier": 0.11333987033757653,
+      "log_loss": 0.37099715172783637
+    },
+    "lightgbm": {
+      "roc_auc": 0.7492121889504649,
+      "pr_auc": 0.35538023212667763,
+      "brier": 0.11570741110993525,
+      "log_loss": 0.37780225248866045
+    }
+  },
+  "chosen": "logistic",
+  "params": {
+    "alpha": 100.0,
+    "trees": 100
+  },
+  "test": {
+    "hand": {
+      "roc_auc": 0.7375029161629659,
+      "pr_auc": 0.2875957119239016,
+      "brier": 0.12600261268491167,
+      "log_loss": 0.40319904707209875
+    },
+    "logistic": {
+      "roc_auc": 0.7427838221882888,
+      "pr_auc": 0.3024209281718653,
+      "brier": 0.1219987025724914,
+      "log_loss": 0.3891107971489254
+    },
+    "lightgbm": {
+      "roc_auc": 0.7333672668660262,
+      "pr_auc": 0.2994013899012663,
+      "brier": 0.12181625405615222,
+      "log_loss": 0.39071280867695235
+    },
+    "ceiling_true_risk": {
+      "roc_auc": 0.8320290131704523
+    }
+  },
+  "auc_gain_vs_hand": {
+    "logistic": {
+      "mean": 0.005322841217957897,
+      "ci95": [
+        -0.012870334615283799,
+        0.023164967105088
+      ],
+      "share_of_resamples_model_better": 0.713
+    },
+    "lightgbm": {
+      "mean": -0.0036399085033469772,
+      "ci95": [
+        -0.027709139209642467,
+        0.0176420966284925
+      ],
+      "share_of_resamples_model_better": 0.375
+    }
+  },
+  "imbalance_experiment": {
+    "logistic_plain": {
+      "roc_auc": 0.7427838221882888,
+      "pr_auc": 0.3024209281718653,
+      "brier": 0.1219987025724914,
+      "log_loss": 0.3891107971489254
+    },
+    "logistic_balanced_weights": {
+      "roc_auc": 0.7411507709274459,
+      "pr_auc": 0.3003977124899299,
+      "brier": 0.20838796857230188,
+      "log_loss": 0.6087329980072349
+    },
+    "mean_predicted_plain": 0.16060187608447238,
+    "mean_predicted_balanced": 0.43565679585640915,
+    "actual_rate": 0.155
+  },
+  "shap_mean_abs": {
+    "jerk_rms": 0.2668,
+    "harsh_corner_per_100km": 0.1716,
+    "harsh_brake_per_100km": 0.1246,
+    "p99_lat_g": 0.1178,
+    "max_brake_g": 0.089,
+    "harsh_brake_per_hour": 0.0772,
+    "speeding_share": 0.0579,
+    "avg_speed_kph": 0.0301,
+    "prior_crashes": 0.0268,
+    "km_observed": 0.0202,
+    "idle_share": 0.0137,
+    "night_share": 0.0021,
+    "harsh_accel_per_100km": 0.0018,
+    "overrev_share": 0.0
+  },
+  "example_reasons": [
+    {
+      "driver_id": "D1285",
+      "style_label": "aggressive",
+      "risk": 0.7253991323807936,
+      "reasons": [
+        "jerky driving: 3.32 m/s\u00b3 (typical driver: 1.76 m/s\u00b3)",
+        "over-revving: 13.4% of the time (typical driver: 0.0% of the time)",
+        "cornering force: 0.49 g in the hardest corners (typical driver: 0.31 g in the hardest corners)"
+      ]
+    },
+    {
+      "driver_id": "D1994",
+      "style_label": "normal",
+      "risk": 0.11091511298961533,
+      "reasons": [
+        "harsh braking: 43.3 per hour (typical driver: 21.5 per hour)"
+      ]
+    },
+    {
+      "driver_id": "D0875",
+      "style_label": "calm",
+      "risk": 0.022524057866761347,
+      "reasons": [
+        "no feature pushes the risk above average"
+      ]
+    }
+  ],
+  "data": "synthetic drivers"
+}
