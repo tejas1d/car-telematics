@@ -33,7 +33,7 @@ Every problem I hit, what I tried and what worked. Newest stage at the bottom.
 
 ## Stage 1: recording trips
 
-- **BeamNG licence.** The first application (personal Gmail) was refused because it wasn't an
+- **BeamNG licence.** The first application (with a personal email address) was refused because it wasn't an
   academic address; the second, on the IIT Madras student account, was approved. BeamNG.tech
   needs Windows and a GPU, so the collector was written and tested here against a fake
   simulator, and RUN_ON_LAPTOP.md covers the real run.
