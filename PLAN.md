@@ -43,13 +43,13 @@ Trip features ----> Risk score ----> Pricing engine (FastAPI)
 
 | Stage | What gets built | Done when | Status |
 |---|---|---|---|
-| 0. Car physics basics | Tiny car simulator: torque curve, gear ratios, drag, F = ma | My own plot shows why 1st gear pulls hardest and 5th is fastest | Built |
-| 1. Talk to the simulator | BeamNGpy collector + synthetic stand-in, Parquet trips | 50+ labelled trips saved | Synthetic built; BeamNG collector written, waiting for a run on the laptop |
-| 2. Streaming pipeline | Redpanda, stream processor, TimescaleDB in Docker Compose | Live driving reaches the DB within a second, a restart loses nothing | Built |
-| 3. Trip features | Harsh events per 100 km, cornering g, over-revving, speeding, idling, smoothness | One chart separates aggressive and calm drivers | Built |
-| 4. Driver risk score | Hand-made score, logistic regression, LightGBM, SHAP | Model beats the hand-made score on unseen drivers, every score has reasons | Built |
-| 5. Pricing engine | Expected loss, premium with floor and cap, 100-driver comparison, fairness, API | One-page memo with real numbers | Built |
-| 6. Dashboard | One Streamlit app with three views | Works on project data | Built |
+| 0. Car physics basics | Tiny car simulator: torque curve, gear ratios, drag, F = ma | My own plot shows why 1st gear pulls hardest and 5th is fastest | Not started |
+| 1. Talk to the simulator | BeamNGpy collector + synthetic stand-in, Parquet trips | 50+ labelled trips saved | Not started |
+| 2. Streaming pipeline | Redpanda, stream processor, TimescaleDB in Docker Compose | Live driving reaches the DB within a second, a restart loses nothing | Not started |
+| 3. Trip features | Harsh events per 100 km, cornering g, over-revving, speeding, idling, smoothness | One chart separates aggressive and calm drivers | Not started |
+| 4. Driver risk score | Hand-made score, logistic regression, LightGBM, SHAP | Model beats the hand-made score on unseen drivers, every score has reasons | Not started |
+| 5. Pricing engine | Expected loss, premium with floor and cap, 100-driver comparison, fairness, API | One-page memo with real numbers | Not started |
+| 6. Dashboard | One Streamlit app with three views | Works on project data | Not started |
 
 (Statuses are updated at the end of each stage. "Built" means code, tests and a design note are
 committed. Every result so far comes from synthetic drivers; see the README.)
