@@ -16,7 +16,7 @@ claim frequency.
 
 Run:
     python -m telematics.collect.synthetic --sample          # 60 trips, quick look
-    python -m telematics.collect.synthetic                    # training pool (1,000 drivers)
+    python -m telematics.collect.synthetic                    # training pool (2,000 drivers)
     python -m telematics.collect.synthetic --fleet            # separate 100-driver pricing fleet
 """
 
@@ -53,7 +53,7 @@ EMERGENCY_CRASH_SPREAD_G = 0.07
 
 @dataclass
 class GeneratorConfig:
-    n_drivers: int = 1000
+    n_drivers: int = 2000
     trips_per_driver: int = 12
     min_trip_s: float = 90.0
     max_trip_s: float = 240.0
@@ -487,7 +487,7 @@ def main(argv: list[str] | None = None) -> None:
                               seed=args.seed or 2027, driver_prefix="F")
         out = args.out or "data/raw/synthetic_fleet"
     else:
-        cfg = GeneratorConfig(n_drivers=args.drivers or 1000, trips_per_driver=args.trips_per_driver,
+        cfg = GeneratorConfig(n_drivers=args.drivers or 2000, trips_per_driver=args.trips_per_driver,
                               seed=args.seed or 7)
         out = args.out or "data/raw/synthetic"
     print(generate(cfg, out))

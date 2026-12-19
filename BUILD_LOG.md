@@ -89,3 +89,28 @@ Every problem I hit, what I tried and what worked. Newest stage at the bottom.
   off-by-one differences in where an event starts, but the counts matched on all 60 sample
   trips, including the 3 that crashed.
 - 12,000 trips (38 million readings) take about 10 seconds, one Parquet file at a time.
+
+## Stage 4: risk score
+
+- **First result: LightGBM lost to my hand-made score** (cross-validated AUC 0.741 vs 0.756), and
+  logistic regression only just beat it. I tried smaller trees and slower learning on the
+  training folds only (never the test drivers): LightGBM improved a little but stayed behind.
+- **Was the test too small?** 600 test drivers had about 93 crashes, and the bootstrap interval
+  for "logistic minus hand" was −0.013 to +0.023, so I couldn't tell. I doubled the main pool to
+  2,000 drivers, then built a learning curve on a separate 8,000-driver population with 2,000
+  test drivers. There, logistic regression beat the hand score by 0.037 AUC (interval 0.023 to
+  0.051), and LightGBM caught up with it at about 4,000 training drivers. Lesson: with a few
+  hundred positives, check the confidence interval before claiming a winner.
+- **sklearn 1.10 deprecated `C`** in LogisticRegression in favour of `alpha = 1 / C`
+  (regularisation strength). Switched to `alpha`.
+- **SHAP changed its output for LightGBM** (list of arrays vs one array, with a warning). Using
+  `explainer(X).values` and handling both shapes fixed it.
+- **`get_feature_names_out` failed** on the logistic pipeline because `FunctionTransformer(np.log1p)`
+  doesn't know its output names. `feature_names_out="one-to-one"` tells it they're unchanged.
+- **Nonsense reasons.** A calm driver's top "reason" was "night driving: 0% of trips", because
+  the logistic weight on night share came out slightly negative. A push that small isn't a
+  reason, so pushes under 0.05 log-odds are now left out, and that driver gets "no feature pushes
+  the risk above average".
+- The 8,000-driver population's raw readings (11 GB) were deleted after building its features;
+  `python -m telematics.collect.synthetic --drivers 8000 --seed 99 --out data/raw/synthetic_large`
+  recreates them.
