@@ -43,7 +43,7 @@ Trip features ----> Risk score ----> Pricing engine (FastAPI)
 
 | Stage | What gets built | Done when | Status |
 |---|---|---|---|
-| 0. Car physics basics | Tiny car simulator: torque curve, gear ratios, drag, F = ma | My own plot shows why 1st gear pulls hardest and 5th is fastest | Not started |
+| 0. Car physics basics | Tiny car simulator: torque curve, gear ratios, drag, F = ma | My own plot shows why 1st gear pulls hardest and 5th is fastest | Built: plots + 17 tests. Finding: 4th, not 5th, is fastest for this engine |
 | 1. Talk to the simulator | BeamNGpy collector + synthetic stand-in, Parquet trips | 50+ labelled trips saved | Not started |
 | 2. Streaming pipeline | Redpanda, stream processor, TimescaleDB in Docker Compose | Live driving reaches the DB within a second, a restart loses nothing | Not started |
 | 3. Trip features | Harsh events per 100 km, cornering g, over-revving, speeding, idling, smoothness | One chart separates aggressive and calm drivers | Not started |
