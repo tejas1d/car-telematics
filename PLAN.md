@@ -83,3 +83,11 @@ committed. Every result so far comes from synthetic drivers; see the README.)
 - **Claim costs are made up.** Every assumption is stated and the memo shows what happens when
   they change.
 - **Not enough time.** If behind, the dashboard shrinks to one page first.
+
+## Next
+
+1. On the laptop: install BeamNG.tech, run the `--check` drive, then record 54+ labelled trips
+   (RUN_ON_LAPTOP.md).
+2. Run the Stage 3 chart on the real trips and compare with the synthetic one.
+3. Create the GitHub repo, push, and watch the first GitHub Actions run.
+4. Credibility weighting so one bad trip can't swing a price (pricing memo, recommendation 1).
