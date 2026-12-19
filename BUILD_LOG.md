@@ -131,3 +131,15 @@ Every problem I hit, what I tried and what worked. Newest stage at the bottom.
   to rates.
 - `scorer.quote` fills any missing feature with NaN, so the API also works for BeamNG drivers
   without speed limits.
+
+## Stage 6: dashboard
+
+- **The live pit wall crashed on a reading with no rpm.** The database still held the test
+  message from the Stage 2 bad-message check (a valid reading with only speed). Formatting
+  `None` as a number raised an error. Every gauge now shows a dash for a missing value, which is
+  what a real car with a missing sensor needs anyway.
+- **Streamlit warned that `use_container_width` is going away**; switched to `width="stretch"`.
+- **End-to-end test.** Rather than test the dashboard with hand-made fixtures, the test builds a
+  tiny synthetic world and runs the real training and pricing code on it first. It caught
+  nothing new, but it's the one test that proves the stages fit together.
+- Added `python -m telematics.pipeline` to run every offline step in order.

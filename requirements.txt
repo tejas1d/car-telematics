@@ -26,3 +26,7 @@ joblib==1.6.0
 fastapi==0.168.3
 uvicorn==0.58.0
 httpx==0.29.0  # used by FastAPI's TestClient in the tests
+
+# Stage 6: dashboard
+streamlit==1.68.0
+altair==6.4.0

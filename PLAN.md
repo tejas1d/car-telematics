@@ -49,7 +49,7 @@ Trip features ----> Risk score ----> Pricing engine (FastAPI)
 | 3. Trip features | Harsh events per 100 km, cornering g, over-revving, speeding, idling, smoothness | One chart separates aggressive and calm drivers | Built: jerkiness separates calm from aggressive with AUC 0.98 (synthetic); SQL version matches Python |
 | 4. Driver risk score | Hand-made score, logistic regression, LightGBM, SHAP | Model beats the hand-made score on unseen drivers, every score has reasons | Built. Logistic regression beats the hand score by 0.037 AUC on 2,000 unseen drivers (95% CI 0.023-0.051); on the smaller main split the gain (0.005) is within noise. Synthetic. |
 | 5. Pricing engine | Expected loss, premium with floor and cap, 100-driver comparison, fairness, API | One-page memo with real numbers | Built: docs/pricing-memo.md. Behaviour pricing is fairer and protects against adverse selection (flat insurer's loss ratio 62% -> 124%), but didn't earn more on a fixed book. Synthetic. |
-| 6. Dashboard | One Streamlit app with three views | Works on project data | Not started |
+| 6. Dashboard | One Streamlit app with three views | Works on project data | Built: one Streamlit app with pit wall, report card and insurer view; all three render in tests |
 
 (Statuses are updated at the end of each stage. "Built" means code, tests and a design note are
 committed. Every result so far comes from synthetic drivers; see the README.)
