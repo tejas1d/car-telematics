@@ -21,3 +21,8 @@ scikit-learn==1.10.0
 lightgbm==4.7.0
 shap==0.54.1
 joblib==1.6.0
+
+# Stage 5: pricing API
+fastapi==0.168.3
+uvicorn==0.58.0
+httpx==0.29.0  # used by FastAPI's TestClient in the tests

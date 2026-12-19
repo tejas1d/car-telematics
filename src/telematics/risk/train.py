@@ -182,6 +182,8 @@ def main(argv: list[str] | None = None) -> None:
     Path(args.model_out).parent.mkdir(parents=True, exist_ok=True)
     joblib.dump({"chosen": chosen, "models": models, "features": DRIVER_FEATURES,
                  "reference": reference, "train_mean_risk": float(predict(models[chosen], train).mean()),
+                 "train_mean_rate": {name: float(np.mean(-np.log1p(-np.clip(predict(m, train), 0, 0.999999))))
+                                     for name, m in models.items()},
                  "train_crash_rate": float(y_train.mean()), "params": {"alpha": best_alpha, "trees": best_trees}},
                 args.model_out)
     report = {"n_drivers": len(drivers), "n_train": len(train), "n_test": len(test),

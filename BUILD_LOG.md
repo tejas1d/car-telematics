@@ -114,3 +114,20 @@ Every problem I hit, what I tried and what worked. Newest stage at the bottom.
 - The 8,000-driver population's raw readings (11 GB) were deleted after building its features;
   `python -m telematics.collect.synthetic --drivers 8000 --seed 99 --out data/raw/synthetic_large`
   recreates them.
+
+## Stage 5: pricing
+
+- **Surprise: behaviour pricing collected less money than flat pricing** on the 100 drivers
+  (₹491k vs ₹538k). Two reasons: 54 of 100 drivers hit the 0.7× floor (synthetic risk differences
+  are huge, up to 6× the average), and this fleet happens to have fewer aggressive drivers than
+  the training pool, so the flat price is a bit high for it. I added "rebalancing" (one factor
+  so the book collects what the model expects) and kept the result: on a fixed group of
+  customers behaviour pricing isn't a money-maker. Its value appears in the adverse-selection
+  scenario, where the flat insurer's loss ratio goes from 62% to 124%.
+- **Wider caps are fairer but jumpy.** With limits 0.3×-4×, swapping one trip for a very
+  aggressive one raised the median driver's premium by 59%. Six trips is too little driving.
+- **Probabilities vs rates.** I first divided probabilities to get "relative risk". A driver at
+  p = 0.6 would then be only 4× one at p = 0.15, when as rates (−ln(1 − p)) it's 5.6×. Switched
+  to rates.
+- `scorer.quote` fills any missing feature with NaN, so the API also works for BeamNG drivers
+  without speed limits.

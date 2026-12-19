@@ -1,0 +1,311 @@
+{
+  "data": "synthetic drivers, made-up claim costs",
+  "assumptions": {
+    "claim_frequency": 0.07,
+    "avg_claim_inr": 50000.0,
+    "claim_cost_cv": 1.0,
+    "target_loss_ratio": 0.65,
+    "floor": 0.7,
+    "cap": 1.6
+  },
+  "base_premium_inr": 5384.615384615385,
+  "fleet_drivers": 100,
+  "fleet_styles": {
+    "normal": 46,
+    "calm": 40,
+    "aggressive": 14
+  },
+  "model": "logistic",
+  "simulated_years": 10000,
+  "portfolio": {
+    "flat": {
+      "revenue_inr": 538461.5384615384,
+      "mean_claims_inr": 331412.67040413065,
+      "loss_ratio_mean": 0.6154806736076712,
+      "loss_ratio_p5": 0.1701884759214589,
+      "loss_ratio_p95": 1.2340269440155918,
+      "chance_loss_ratio_over_100pct": 0.1284
+    },
+    "behaviour": {
+      "revenue_inr": 506072.20781075436,
+      "mean_claims_inr": 331412.67040413065,
+      "loss_ratio_mean": 0.6548722994250307,
+      "loss_ratio_p5": 0.18108077693008184,
+      "loss_ratio_p95": 1.3130063981425097,
+      "chance_loss_ratio_over_100pct": 0.1603
+    },
+    "rebalanced": {
+      "revenue_inr": 490713.39178673056,
+      "mean_claims_inr": 331412.67040413065,
+      "loss_ratio_mean": 0.6753691175971946,
+      "loss_ratio_p5": 0.18674841589185925,
+      "loss_ratio_p95": 1.3541021253938286,
+      "chance_loss_ratio_over_100pct": 0.176
+    },
+    "hand": {
+      "revenue_inr": 479381.05570796505,
+      "mean_claims_inr": 331412.67040413065,
+      "loss_ratio_mean": 0.6913345165771935,
+      "loss_ratio_p5": 0.1911630580348163,
+      "loss_ratio_p95": 1.3861124440896129,
+      "chance_loss_ratio_over_100pct": 0.1891
+    }
+  },
+  "by_style": {
+    "aggressive": {
+      "drivers": 14,
+      "flat": {
+        "avg_premium_inr": 5384.615384615385,
+        "loss_ratio": 1.6032427898071429
+      },
+      "behaviour": {
+        "avg_premium_inr": 7686.018363253664,
+        "loss_ratio": 1.123188285958603
+      },
+      "rebalanced": {
+        "avg_premium_inr": 7452.7549273713585,
+        "loss_ratio": 1.1583429047913292
+      },
+      "hand": {
+        "avg_premium_inr": 7179.452665433727,
+        "loss_ratio": 1.2024378728524845
+      },
+      "avg_fair_premium_inr": 13348.757172890853
+    },
+    "calm": {
+      "drivers": 40,
+      "flat": {
+        "avg_premium_inr": 5384.615384615385,
+        "loss_ratio": 0.2777962699200061
+      },
+      "behaviour": {
+        "avg_premium_inr": 3980.184690210715,
+        "loss_ratio": 0.3758182559917445
+      },
+      "rebalanced": {
+        "avg_premium_inr": 3859.3898244680727,
+        "loss_ratio": 0.387580974411207
+      },
+      "hand": {
+        "avg_premium_inr": 3965.9675699138934,
+        "loss_ratio": 0.3771654816714775
+      },
+      "avg_fair_premium_inr": 2286.0624079409918
+    },
+    "normal": {
+      "drivers": 46,
+      "flat": {
+        "avg_premium_inr": 5384.615384615383,
+        "loss_ratio": 0.6084960327536278
+      },
+      "behaviour": {
+        "avg_premium_inr": 5201.316589495099,
+        "loss_ratio": 0.6299399475240688
+      },
+      "rebalanced": {
+        "avg_premium_inr": 5043.461517930622,
+        "loss_ratio": 0.6496564091534885
+      },
+      "hand": {
+        "avg_premium_inr": 4787.609034681244,
+        "loss_ratio": 0.6843744081247352
+      },
+      "avg_fair_premium_inr": 5005.67516582061
+    }
+  },
+  "fairness_premium_over_fair": {
+    "style": {
+      "aggressive": {
+        "drivers": 14.0,
+        "flat": 0.403,
+        "behaviour": 0.576,
+        "rebalanced": 0.558,
+        "hand": 0.538
+      },
+      "calm": {
+        "drivers": 40.0,
+        "flat": 2.355,
+        "behaviour": 1.741,
+        "rebalanced": 1.688,
+        "hand": 1.735
+      },
+      "normal": {
+        "drivers": 46.0,
+        "flat": 1.076,
+        "behaviour": 1.039,
+        "rebalanced": 1.008,
+        "hand": 0.956
+      }
+    },
+    "urban": {
+      "mostly city": {
+        "drivers": 44.0,
+        "flat": 0.878,
+        "behaviour": 0.883,
+        "rebalanced": 0.857,
+        "hand": 0.892
+      },
+      "mostly highway/hill": {
+        "drivers": 56.0,
+        "flat": 1.263,
+        "behaviour": 1.121,
+        "rebalanced": 1.087,
+        "hand": 1.0
+      }
+    },
+    "night": {
+      "mostly daytime": {
+        "drivers": 75.0,
+        "flat": 0.994,
+        "behaviour": 0.929,
+        "rebalanced": 0.901,
+        "hand": 0.877
+      },
+      "night driver (>25% of trips)": {
+        "drivers": 25.0,
+        "flat": 1.316,
+        "behaviour": 1.258,
+        "rebalanced": 1.22,
+        "hand": 1.202
+      }
+    }
+  },
+  "rank_correlation_with_truth": {
+    "model": 0.6690069006900689,
+    "hand": 0.5980389804088694
+  },
+  "drivers_at_floor": 54,
+  "drivers_at_cap": 14,
+  "adverse_selection": {
+    "drivers_leaving": 67,
+    "drivers_staying": 33,
+    "flat_insurer_loss_ratio_after": 1.2377579476095013,
+    "flat_insurer_chance_over_100pct_after": 0.5427
+  },
+  "sensitivity_assumptions": [
+    {
+      "true_frequency": 0.04,
+      "true_avg_claim_inr": 30000,
+      "loss_ratio_flat": 0.21049239205182926,
+      "loss_ratio_behaviour": 0.2239642001859575
+    },
+    {
+      "true_frequency": 0.04,
+      "true_avg_claim_inr": 50000,
+      "loss_ratio_flat": 0.3508206534197154,
+      "loss_ratio_behaviour": 0.3732736669765958
+    },
+    {
+      "true_frequency": 0.04,
+      "true_avg_claim_inr": 80000,
+      "loss_ratio_flat": 0.5613130454715447,
+      "loss_ratio_behaviour": 0.5972378671625533
+    },
+    {
+      "true_frequency": 0.07,
+      "true_avg_claim_inr": 30000,
+      "loss_ratio_flat": 0.3683616860907013,
+      "loss_ratio_behaviour": 0.3919373503254257
+    },
+    {
+      "true_frequency": 0.07,
+      "true_avg_claim_inr": 50000,
+      "loss_ratio_flat": 0.6139361434845021,
+      "loss_ratio_behaviour": 0.6532289172090427
+    },
+    {
+      "true_frequency": 0.07,
+      "true_avg_claim_inr": 80000,
+      "loss_ratio_flat": 0.9822978295752032,
+      "loss_ratio_behaviour": 1.0451662675344684
+    },
+    {
+      "true_frequency": 0.1,
+      "true_avg_claim_inr": 30000,
+      "loss_ratio_flat": 0.5262309801295731,
+      "loss_ratio_behaviour": 0.5599105004648938
+    },
+    {
+      "true_frequency": 0.1,
+      "true_avg_claim_inr": 50000,
+      "loss_ratio_flat": 0.8770516335492888,
+      "loss_ratio_behaviour": 0.9331841674414899
+    },
+    {
+      "true_frequency": 0.1,
+      "true_avg_claim_inr": 80000,
+      "loss_ratio_flat": 1.4032826136788619,
+      "loss_ratio_behaviour": 1.4930946679063835
+    }
+  ],
+  "sensitivity_spread": [
+    {
+      "true_differences_kept": 1.0,
+      "overcharge_calm_flat": 2.355410493567931,
+      "overcharge_calm_behaviour": 1.7410656316227096,
+      "overcharge_aggressive_flat": 0.4033795292606461,
+      "overcharge_aggressive_behaviour": 0.5757853157193324
+    },
+    {
+      "true_differences_kept": 0.5,
+      "overcharge_calm_flat": 1.4039477423600333,
+      "overcharge_calm_behaviour": 1.0377661004280703,
+      "overcharge_aggressive_flat": 0.5748687662177341,
+      "overcharge_aggressive_behaviour": 0.8205696373848037
+    },
+    {
+      "true_differences_kept": 0.25,
+      "overcharge_calm_flat": 1.1680351595178458,
+      "overcharge_calm_behaviour": 0.8633849082004269,
+      "overcharge_aggressive_flat": 0.7300529143115349,
+      "overcharge_aggressive_behaviour": 1.0420800196012718
+    }
+  ],
+  "sensitivity_floor_cap": [
+    {
+      "floor": 0.7,
+      "cap": 1.6,
+      "off_balance_factor": 0.96965093955571,
+      "loss_ratio_mean": 0.6753691175971945,
+      "calm_pay_vs_fair": 1.688225925531116,
+      "aggressive_pay_vs_fair": 0.558310772369632,
+      "one_bad_trip": {
+        "median_change_pct": 9.063940079975097,
+        "max_change_pct": 71.75295413425088,
+        "drivers_at_cap_after": 30
+      }
+    },
+    {
+      "floor": 0.5,
+      "cap": 2.5,
+      "off_balance_factor": 0.9740348259682199,
+      "loss_ratio_mean": 0.6753691175971945,
+      "calm_pay_vs_fair": 1.3545145521766322,
+      "aggressive_pay_vs_fair": 0.7449092070047263,
+      "one_bad_trip": {
+        "median_change_pct": 41.09284414762921,
+        "max_change_pct": 90.70099127159537,
+        "drivers_at_cap_after": 11
+      }
+    },
+    {
+      "floor": 0.3,
+      "cap": 4.0,
+      "off_balance_factor": 0.9936501314119776,
+      "loss_ratio_mean": 0.6753691175971945,
+      "calm_pay_vs_fair": 1.1653531904536343,
+      "aggressive_pay_vs_fair": 0.8540131721785178,
+      "one_bad_trip": {
+        "median_change_pct": 58.87361036578109,
+        "max_change_pct": 103.29498109777857,
+        "drivers_at_cap_after": 1
+      }
+    }
+  ],
+  "off_balance_factor": 0.96965093955571,
+  "one_bad_trip": {
+    "median_change_pct": 9.063940079975097,
+    "max_change_pct": 71.75295413425088,
+    "drivers_at_cap_after": 30
+  }
+}
