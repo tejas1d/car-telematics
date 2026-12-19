@@ -1,0 +1,65 @@
+# Stage 2 streaming pipeline.
+#   docker compose up -d                      Redpanda + TimescaleDB
+#   docker compose --profile app up -d        ... plus the stream processor in a container
+# Settings come from .env (copy .env.example). The defaults below are for local use only.
+
+services:
+  redpanda:
+    image: redpandadata/redpanda:v24.2.7
+    command:
+      - redpanda
+      - start
+      - --kafka-addr=internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr=internal://redpanda:9092,external://localhost:19092
+      - --smp=1
+      - --memory=1G
+      - --mode=dev-container
+      - --default-log-level=warn
+    ports:
+      - "19092:19092"
+    volumes:
+      - redpanda_data:/var/lib/redpanda/data
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -q 'Healthy:.*true'"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  timescaledb:
+    image: timescale/timescaledb:2.17.2-pg16
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-telematics}
+      POSTGRES_USER: ${PGUSER:-telematics}
+      POSTGRES_PASSWORD: ${PGPASSWORD:-change-me-locally}
+    ports:
+      - "${PGPORT:-5432}:5432"
+    volumes:
+      - timescale_data:/var/lib/postgresql/data
+      - ./src/telematics/stream/sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PGUSER:-telematics} -d ${PGDATABASE:-telematics}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  processor:
+    profiles: ["app"]
+    build: .
+    command: ["python", "-m", "telematics.stream.processor"]
+    environment:
+      KAFKA_BOOTSTRAP: redpanda:9092
+      PGHOST: timescaledb
+      PGPORT: "5432"
+      PGDATABASE: ${PGDATABASE:-telematics}
+      PGUSER: ${PGUSER:-telematics}
+      PGPASSWORD: ${PGPASSWORD:-change-me-locally}
+    depends_on:
+      redpanda:
+        condition: service_healthy
+      timescaledb:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  redpanda_data:
+  timescale_data:
