@@ -24,8 +24,8 @@ same, and is it fair?
 1. **On its own, behaviour pricing didn't earn more.** Expected claims were ₹331,000 a year.
    Flat pricing collected ₹538,000 (loss ratio 62%); behaviour pricing collected ₹491,000
    (loss ratio 68%), because the model slightly under-estimated this group's risk and the cap
-   stops the riskiest drivers paying their full cost. A 100-driver book is also very noisy: the
-   loss ratio ranged from about 17% to 123-135% across simulated years for both methods.
+   stops the riskiest drivers paying their full cost. A 100-driver book is also very noisy: in 90% of
+   simulated years the loss ratio landed between about 17-19% and 123-135%, for both methods.
 2. **Its real value shows when a competitor prices by behaviour.** 67 drivers would be offered
    at least ₹300 less by a behaviour-pricing competitor. If they switch, the flat insurer keeps
    the 33 riskiest: its loss ratio jumps to **124%**, with a 54% chance of losing money in a
@@ -37,8 +37,8 @@ same, and is it fair?
    aggressive to 0.9× of fair, but then one very bad trip among 6 raises the median driver's
    price by 59% (9% with the 0.7×-1.6× limits). Six trips is too little driving to judge
    someone on.
-5. **Fairness across groups needs watching.** Mostly-city drivers pay about 0.86× their fair
-   premium under every method, and mostly-highway drivers 1.09-1.26×. The hand-made score,
+5. **Fairness across groups needs watching.** Mostly-city drivers pay 0.86-0.89× their fair
+   premium under every method, and mostly-highway drivers 1.00-1.26×. The hand-made score,
    which counts harsh braking per km, was closest for highway drivers (1.00×). Groups here are
    only 25-56 drivers, so these differences may be noise.
 6. **Every rupee depends on the assumptions.** If the real average claim were ₹80,000, the loss
