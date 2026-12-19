@@ -30,3 +30,27 @@ Every problem I hit, what I tried and what worked. Newest stage at the bottom.
   slipping", which gives the flat start of each curve in the plot.
 - **Ruff complained about long lines** in plot titles; I allowed long lines (E501) in
   `pyproject.toml` rather than splitting titles awkwardly.
+
+## Stage 1: recording trips
+
+- **BeamNG licence.** The first application (personal Gmail) was refused because it wasn't an
+  academic address; the second, on the IIT Madras student account, was approved. BeamNG.tech
+  needs Windows and a GPU, so the collector was written and tested here against a fake
+  simulator, and RUN_ON_LAPTOP.md covers the real run.
+- **Synthetic stand-in, problem 1: cars took corners at over 1 g.** The driver aimed for the
+  safe corner speed of the 10 m piece they were *on*, so they only started braking once they were
+  already in the bend. Fix: look ahead about 1.2 seconds of road and aim for the slowest safe
+  speed in that stretch. After the fix, each driver's 99th-percentile sideways g sits just
+  above their own comfort limit (0.24 g calm, up to 0.57 g aggressive).
+- **Problem 2: the simulation was slow in a plain Python loop.** One trip at a time meant about
+  40 million loop steps. Fix: simulate a whole batch of trips together; every variable is a numpy
+  array with one slot per trip, so one loop step moves all of them. 1,200 trips take about
+  4 seconds.
+- **Problem 3: timezone warning** when turning trip start times into numpy dates. Fixed by
+  converting to UTC first and dropping the timezone only for the arithmetic.
+- **BeamNGpy detail:** the State sensor (position, velocity, heading) is attached to every
+  vehicle automatically; attaching it again raises an error, so the collector only adds
+  Electrics, GForces and Damage.
+- **Unknown I'll check on the laptop:** which GForces axis is forward and what unit it uses. To
+  avoid guessing, accelerations are worked out from velocity and heading; `--check` prints the
+  comparison.

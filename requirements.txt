@@ -6,3 +6,8 @@ numpy==2.5.5
 matplotlib==3.11.2
 pytest==9.2.0
 ruff==0.17.8
+
+# Stage 1: recording trips
+pandas==3.1.2
+pyarrow==26.0.1
+beamngpy==1.37  # must match your BeamNG.tech version, see RUN_ON_LAPTOP.md
