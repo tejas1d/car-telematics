@@ -76,3 +76,16 @@ Every problem I hit, what I tried and what worked. Newest stage at the bottom.
   committed Dockerfile is the normal one for the laptop.
 - `requirements-stream.txt` repeats a few pins from `requirements.txt` to keep the image small;
   a test fails if the two ever disagree.
+
+## Stage 3: trip features
+
+- **"Cornering g" first used the 95th percentile of sideways g over all moving time.** Calm and
+  aggressive drivers looked the same, because most moving time is on straight roads, where
+  everyone is near 0 g. The 99th percentile captures the corners. Renamed to `p99_lat_g`.
+- **My own speeding test failed:** I set the first half of a test trip to 57.6 km/h in a 50 zone
+  and expected 50% speeding, but the rest of the trip was at the default 72 km/h, which is also
+  speeding. The code was right; the test trip was wrong.
+- **SQL and Python agree.** Writing the same feature twice was a good check: I expected
+  off-by-one differences in where an event starts, but the counts matched on all 60 sample
+  trips, including the 3 that crashed.
+- 12,000 trips (38 million readings) take about 10 seconds, one Parquet file at a time.

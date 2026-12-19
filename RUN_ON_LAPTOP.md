@@ -82,7 +82,7 @@ from small scrapes and set the threshold above that.
 
 ```
 python -m telematics.features.build --raw data/raw/beamng --out data/processed/beamng_trip_features.parquet
-python -m telematics.dashboard.make_figures --features data/processed/beamng_trip_features.parquet --tag beamng
+python -m telematics.features.chart --features data/processed/beamng_trip_features.parquet --level trip --tag beamng
 ```
 
 The style separation chart (Stage 3) works with 54 trips. The risk model (Stage 4) needs
